@@ -1348,5 +1348,79 @@ class Component extends DCLogic {
 }
 
 </script>
+<!-- Occasion popup: shows a poster on its day (India time), once per visitor per day.
+     Add an entry to OCCASIONS for each yearly occasion. Preview any day: ?occasion=<id> -->
+<style>
+  #occasion-pop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,10,12,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:occfade .35s ease both}
+  #occasion-pop[hidden]{display:none}
+  #occasion-pop .occ-card{position:relative;width:min(540px,100%,calc((100vh - 32px) * .8));animation:occrise .45s cubic-bezier(.2,.8,.2,1) both}
+  #occasion-pop img{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+  #occasion-pop .occ-close{position:absolute;top:-14px;right:-14px;width:44px;height:44px;border-radius:50%;border:2px solid #fff;background:#c0202a;color:#fff;font:600 24px/1 system-ui,sans-serif !important;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+  #occasion-pop .occ-close:hover{background:#a51b24}
+  #occasion-pop .occ-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (max-width:560px){#occasion-pop .occ-close{top:8px;right:8px}}
+  @keyframes occfade{from{opacity:0}}
+  @keyframes occrise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+  @media (prefers-reduced-motion:reduce){#occasion-pop,#occasion-pop .occ-card{animation:none}}
+</style>
+<div id="occasion-pop" role="dialog" aria-modal="true" aria-label="Occasion greeting" hidden>
+  <div class="occ-card">
+    <img alt="" width="1080" height="1350">
+    <button type="button" class="occ-close" aria-label="Close">&times;</button>
+  </div>
+</div>
+<script>
+(function () {
+  var OCCASIONS = [
+    { id: 'arabic-language-day', month: 12, day: 18,
+      img: 'occasions/arabic-language-day.jpg', img540: 'occasions/arabic-language-day-540.jpg',
+      alt: 'World Arabic Language Day, 18 December — اليوم العالمي للغة العربية. Greetings from Arabex International.' }
+  ];
+  try {
+    var params = new URLSearchParams(location.search);
+    var forced = params.get('occasion');
+    var parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-');
+    var y = +parts[0], m = +parts[1], d = +parts[2];
+    var occ = null;
+    for (var i = 0; i < OCCASIONS.length; i++) {
+      var o = OCCASIONS[i];
+      if (forced ? o.id === forced : (o.month === m && o.day === d)) { occ = o; break; }
+    }
+    if (!occ) return;
+    var key = 'occasion-seen:' + occ.id + ':' + y;
+    if (!forced) { try { if (localStorage.getItem(key)) return; } catch (e) {} }
+    var pop = document.getElementById('occasion-pop');
+    var img = pop.querySelector('img');
+    var btn = pop.querySelector('.occ-close');
+    img.src = occ.img;
+    img.srcset = occ.img540 + ' 540w, ' + occ.img + ' 1080w';
+    img.sizes = '(max-width: 560px) 100vw, 540px';
+    img.alt = occ.alt;
+    var lastFocus = null, prevOverflow = '';
+    function close() {
+      pop.hidden = true;
+      document.documentElement.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+      try { localStorage.setItem(key, '1'); } catch (e) {}
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); else if (e.key === 'Tab') { e.preventDefault(); btn.focus(); } }
+    btn.addEventListener('click', close);
+    pop.addEventListener('click', function (e) { if (e.target === pop) close(); });
+    function open() {
+      lastFocus = document.activeElement;
+      prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      pop.hidden = false;
+      document.addEventListener('keydown', onKey);
+      btn.focus();
+    }
+    var shown = false;
+    function show() { if (!shown) { shown = true; open(); } }
+    img.addEventListener('load', function () { setTimeout(show, 500); });
+    if (img.complete && img.naturalWidth) setTimeout(show, 500);
+  } catch (e) { /* never block the page */ }
+})();
+</script>
 </body>
 </html>
