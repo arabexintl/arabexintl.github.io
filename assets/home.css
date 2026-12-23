@@ -1,0 +1,77 @@
+/* Arabex International homepage. Shared by the English and Arabic pages. */
+:root{--ink:#201e1d;--muted:#5a5655;--ground:#f3f2f2;--deep:#201e1d;--sheet:#fff;--line:#d7d3d3;--red:#c0202a;--red-deep:#8f1720;
+  --head:"Source Serif 4",Georgia,serif;--body:"Source Sans 3",system-ui,sans-serif}
+:lang(ar){--head:"Amiri",serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+body:lang(ar){font-size:1rem;line-height:1.85}
+img{max-width:100%}
+a{color:var(--red-deep);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[id]{scroll-margin-top:5.5rem}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,3.5vw,2.75rem);line-height:1.18}
+h2{font-size:1.5rem;line-height:1.3}
+h3{font-size:1.125rem;line-height:1.35}
+:lang(ar) :is(h1,h2,h3){letter-spacing:0;line-height:1.45;font-weight:700}
+p{margin:0;max-width:62ch}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(1.25rem,4vw,2.5rem)}
+.skip{position:absolute;inset-inline-start:-999px}.skip:focus{inset-inline-start:1rem;top:1rem;background:#fff;padding:.5rem 1rem;z-index:9}
+
+.top{background:var(--ground);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:1.4rem;min-height:72px}
+.brand{margin-inline-end:auto;display:block}.brand img{height:46px;width:auto;display:block}
+.links{display:flex;gap:1.4rem}.links a{color:var(--ink);text-decoration:none}.links a:hover{text-decoration:underline}
+.lang{font-weight:600;padding:.6rem .2rem}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:4px;padding:.7rem 1.25rem;font:600 1rem/1.3 var(--body);text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--red-deep)}
+.btn.small{padding:.55rem .95rem;font-size:1rem}
+
+/* Heading sizes follow the first Study in Saudi portal: 44px, 24px, 18px */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(2.2rem,4.5vw,3.5rem)}
+.hero p{margin-top:.9rem;font-size:1.1rem;max-width:52ch}
+.hero .slogan{font:600 1.5rem/1.35 var(--head);margin-top:.4rem;color:var(--red)}
+.hero img{width:clamp(170px,20vw,230px);height:auto}
+.act{display:flex;flex-wrap:wrap;gap:.8rem 1.3rem;align-items:center;margin-top:1.4rem}
+
+.work{padding-block:clamp(2.2rem,4.5vw,3.5rem);border-block:1px solid var(--line)}
+.work h2+p{margin-top:.3rem;color:var(--muted)}
+.depts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.3rem}
+.dept{background:var(--sheet);border-radius:4px;padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column}
+.dept>img{height:64px;width:auto;max-width:150px;object-fit:contain;object-position:left center;align-self:flex-start;margin-bottom:.9rem}
+[dir=rtl] .dept>img{object-position:right center}
+.dept>p{margin-top:.3rem}
+.in{list-style:none;margin:1rem 0 0;padding:0}
+.in li{padding:.6rem 0;border-top:1px solid var(--line)}
+.in b{font-weight:600}
+.in span{display:block;color:var(--muted);font-size:.95rem;line-height:1.5}
+.dept>.go{margin-top:auto;padding-top:.9rem;font-weight:600}
+.tag{align-self:flex-start;font-size:.875rem;font-weight:600;color:var(--muted);background:#efecec;border-radius:4px;padding:.15rem .6rem;margin-bottom:.5rem}
+.in i{font-style:normal;color:var(--muted);font-size:.9rem}
+
+.sec{padding-block:clamp(2.2rem,4.5vw,3.5rem)}
+.sec h2+p{margin-top:.5rem;color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.8rem clamp(2rem,5vw,4rem)}
+.about p+p{margin-top:.9rem}
+.quote{background:var(--deep);color:#fff}
+.quote a:not(.btn){color:#fff}.sec.quote h2+p{color:#e4e0df}
+.reach{margin:1.4rem 0 0;display:grid;gap:.8rem}.reach dt{font-size:1rem;color:#c9c4c3}.reach dd{margin:0;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:1rem;align-content:start}
+.full{grid-column:1/-1}
+input,select,textarea{font:400 1rem/1.4 var(--body);color:var(--ink);background:#fff;border:1px solid #fff;border-radius:4px;padding:.7rem .8rem;width:100%;min-width:0}
+textarea{min-height:6.5rem;resize:vertical}
+.quote :focus-visible{outline-color:#ff9aa0}
+.again{color:#c9c4c3}
+.foot{padding-block:2.2rem}.foot .wrap{display:grid;gap:1rem}
+.foot nav{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+
+@media (max-width:960px){.depts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:780px){.links{display:none}.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:620px){
+  .top .wrap{gap:1rem;min-height:64px}.brand img{height:38px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}.hero img{width:112px;grid-row:1}
+  .depts,form{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
